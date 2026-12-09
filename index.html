@@ -283,7 +283,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <h2 class="ask">Got a process that needs to flow?</h2>
 <p class="sub">Happy to talk program management, process operations or automation, especially the messy kind.</p>
 <div class="cta">
-<a class="main" href="mailto:connectdarshana7@gmail.com">Email me</a>
+<a class="main" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=connectdarshana7@gmail.com" target="_blank" rel="noopener">Email me</a>
 <button type="button" id="copy">Copy email</button>
 </div>
 </div>
@@ -597,7 +597,7 @@ function loop(now){
 const cp=document.getElementById("copy");
 cp.addEventListener("click",()=>{const done=m=>{cp.textContent=m;setTimeout(()=>cp.textContent="Copy email",1800)};
  try{navigator.clipboard.writeText("connectdarshana7@gmail.com").then(()=>done("Copied!"),()=>done("Copy blocked: select the address"))}catch(e){done("Copy blocked: select the address")}});
-{const em=document.querySelector(".cta a.main");em.addEventListener("click",()=>{try{navigator.clipboard.writeText("connectdarshana7@gmail.com")}catch(e){}em.textContent="Opening mail · address copied";setTimeout(()=>em.textContent="Email me",2600)})}
+{const em=document.querySelector(".cta a.main");em.addEventListener("click",()=>{try{navigator.clipboard.writeText("connectdarshana7@gmail.com")}catch(e){}em.textContent="Opening Gmail · address copied";setTimeout(()=>em.textContent="Email me",2600)})}
 addEventListener("scroll",update,{passive:true});
 addEventListener("resize",size);
 const ro=new ResizeObserver(()=>build());ro.observe(page);

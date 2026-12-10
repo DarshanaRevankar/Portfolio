@@ -98,6 +98,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.05;text-wrap:balanc
 .ai .pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px 48px;margin-top:clamp(28px,4vw,44px)}
 .ai h3{font-size:16px;font-weight:600;color:var(--gold);margin:0 0 8px;letter-spacing:0;line-height:1.3}
 .ai .pts p{margin:0;color:#2a3a3e;font-size:16px;line-height:1.55}
+
 .story{margin-top:clamp(48px,7vw,80px);padding-top:clamp(28px,4vw,40px);border-top:1px solid var(--line)}
 .story h3{font-size:clamp(22px,2.4vw,28px);color:var(--ink);letter-spacing:-.01em;margin:0}
 .story>p{color:var(--mute);max-width:60ch;margin:10px 0 0}
@@ -162,6 +163,17 @@ h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.05;text-wrap:balanc
 .info ul{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
 .info li{padding-left:22px;position:relative;line-height:1.5}
 .info li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--cyan);}
+
+.role.bc{position:relative}
+.bcd{position:absolute;left:50%;top:50%;width:min(1100px,100%);transform:translate(-50%,-50%);z-index:-1;opacity:.09;pointer-events:none;overflow:visible}
+.bcd rect{fill:rgba(238,244,242,.6);stroke:#0d5f5b;stroke-width:1.5}.bcd rect.n{stroke-dasharray:4 4}
+.bcd text{font:500 13px 'IBM Plex Mono',monospace;fill:#0d5f5b}.bcd text.h{font-size:11px;opacity:.75}
+.bcd .ln{fill:none;stroke:#0d5f5b;stroke-width:1.6;stroke-dasharray:6 6;animation:bcflow 1.6s linear infinite}
+@keyframes bcflow{to{stroke-dashoffset:-24}}
+.bcd .pulse{fill:#e2572f;filter:drop-shadow(0 0 8px rgba(255,170,90,.9))}
+.bcd .shine{fill:url(#none);fill:rgba(255,255,255,.55);stroke:none;filter:blur(30px)}
+@media(prefers-reduced-motion:reduce){.bcd .ln{animation:none}.bcd animate,.bcd animateMotion{display:none}}
+@media(max-width:760px){.bcd{opacity:.1;width:160%}}
 .big{font-size:clamp(64px,9vw,112px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--cyan);white-space:nowrap;}
 .cap{font-size:18px;margin:14px 0 0;max-width:30ch;color:var(--ink)}
 .areas{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 48px;margin-top:0;padding:18px 0 0 22px;border-left:2px solid var(--line)}
@@ -364,13 +376,14 @@ const ROLES=[
 {yr:"2025 – now",dot:"2025",co:"Yunity",t:"Head of Process Operations",big:"6",how:"All six sit with me. For each one I design how the work flows, build the system behind it and track it on a live dashboard, so nothing depends on chasing people.",cap:"areas I own end to end for the companies Yunity supports across its ecosystem.",
  b:["Running process, operations and tooling across the Yunity ecosystem, and advising companies on operations, from GPU compute to investor onboarding","Owning investor operations end to end: portal setup, onboarding, legal documents, compliance and the admin that keeps investors looked after once they're in","Consolidating workflows onto the tools the ecosystem already lives in, so teams can retire the ones they've outgrown"],
  areas:[["Investor operations","Investor portal, onboarding flow, investor communications and the admin that keeps the fund running."],["Compliance & SOC 2 readiness","Legal document templates across entities, KYC, information security and business continuity policies, vendor security reviews and insurance."],["Marketing & HR","Company websites, LinkedIn and thought-leadership content, event material, HR policies and the team time-off flow."],["Process & automation","Intake, approval and request flows that route work to the right owner, no chasing required."],["Systems & dashboards","Asset tracking, usage and partnership dashboards, and request forms, built and maintained in-house."],["Finance workflows","Expense and accounts payable policies, invoice approvals, pricing analysis and the asset register."]]},
-{yr:"2024 – 2025",dot:"2024",co:"ULedger",t:"Process Operations Specialist → Technical Program Manager",big:"21",how:"DORA delivery metrics showed progress live, so we cut status meetings back, gave the team that time back and shipped on a predictable cadence.",cap:"engineers led through agile delivery of blockchain and AI products.",
+{bc:1,yr:"2024 – 2025",dot:"2024",co:"ULedger",t:"Process Operations Specialist → Technical Program Manager",big:"21",how:"DORA delivery metrics showed progress live, so we cut status meetings back, gave the team that time back and shipped on a predictable cadence.",cap:"engineers led through agile delivery of blockchain and AI products.",
  b:["Ran company-wide programs across engineering, product, sales and marketing, with the processes and automations to keep them moving","Task completion up 30% with a DORA-based delivery analytics framework","SOC 2 workstreams steered alongside external auditors","Blockchain process diagrams co-built with engineers, so non-technical teams and clients could see how the product actually works"]},
 {yr:"2023",dot:"2023",co:"ULedger",t:"Operations Associate (internship)",big:"70+",how:"I audited where hours were leaking across teams, ranked the fixes by impact and automated the top 70+, each with a clear owner and access controls.",cap:"workflows automated with AI-powered tools, KPIs and permission controls.",
  b:["Operational efficiency up 45% through dashboards that surfaced what mattered","Onboarding time cut 60% with a Leapsome training framework","Cross-functional collaboration efficiency up 50%"]},
 {yr:"2021",dot:"2021",co:"Accenture",t:"Senior Process Associate · client Verizon",big:"+90%",how:"I traced recurring billing errors back to the source data, fixed the root cause instead of the symptoms and added checks so they stayed fixed.",cap:"uplift in billing data accuracy.",
  b:["Led four billing research projects","Process time cut 20% after a time and motion study","Recognised as the subject-matter expert for billing research"]}
 ];
+const BCSVG=`<svg class="bcd" viewBox="0 0 960 330" aria-hidden="true"><rect x="40" y="120" width="130" height="70" rx="10"/><text x="54" y="146">BLOCK #1041</text><text x="54" y="168" class="h">hash 0xa3f9…</text><path class="ln" d="M170 155 H230"/><rect x="230" y="120" width="130" height="70" rx="10"/><text x="244" y="146">BLOCK #1042</text><text x="244" y="168" class="h">hash 0x7c21…</text><path class="ln" d="M360 155 H420"/><rect x="420" y="120" width="130" height="70" rx="10"/><text x="434" y="146">BLOCK #1043</text><text x="434" y="168" class="h">hash 0xe08b…</text><path class="ln" d="M550 155 H610"/><rect x="610" y="120" width="130" height="70" rx="10"/><text x="624" y="146">BLOCK #1044</text><text x="624" y="168" class="h">hash 0x41d6…</text><path class="ln" d="M740 155 H800"/><rect x="800" y="120" width="130" height="70" rx="10"/><text x="814" y="146">BLOCK #1045</text><text x="814" y="168" class="h">hash 0x9b7e…</text><rect class="n" x="40" y="20" width="120" height="44" rx="22"/><text x="58" y="47">Submit</text><rect class="n" x="300" y="20" width="120" height="44" rx="22"/><text x="318" y="47">Validate</text><rect class="n" x="560" y="20" width="120" height="44" rx="22"/><text x="578" y="47">Sign</text><rect class="n" x="420" y="270" width="120" height="44" rx="22"/><text x="438" y="297">Audit trail</text><rect class="n" x="700" y="270" width="120" height="44" rx="22"/><text x="718" y="297">Client view</text><path class="ln" d="M100 64 V120"/><path class="ln" d="M360 64 C360 90 295 95 295 120"/><path class="ln" d="M620 64 C620 92 675 95 675 120"/><path class="ln" d="M485 190 V270"/><path class="ln" d="M865 190 C865 230 760 240 760 270"/><path id="bcp" d="M40 155 H930" fill="none" stroke="none"/><circle r="7" class="pulse"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#bcp"/></animateMotion></circle><rect class="shine" x="-200" y="0" width="160" height="330"><animate attributeName="x" from="-200" to="1000" dur="7s" repeatCount="indefinite"/></rect></svg>`;
 const TOOLS=[
 ["AI & building","<b>Claude</b>, <b>Gemini</b>, ChatGPT, Microsoft Copilot, GitHub Copilot, Cursor, Perplexity, NotebookLM, ClickUp Brain, Notion AI, Webflow, Figma, HTML/CSS/JavaScript"],
 ["Program & delivery","Jira, Confluence, <b>ClickUp</b>, Asana, MS Project, Agile, Scrum, Kanban, DORA metrics"],
@@ -380,8 +393,8 @@ const TOOLS=[
 ["Process mapping & diagrams","<b>LucidChart</b>, Miro, Microsoft Visio, draw.io, mind maps and flowcharts"]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById("roles").innerHTML=ROLES.map((r,i)=>`<article class="role${i%2?" flip":""}" data-dot="${esc(r.dot)}">
-<div class="info"><div class="when fx">${i?esc(r.yr):"Now · "+esc(r.yr)}</div><h3 class="co fx dec">${esc(r.co)}</h3><div class="title fx">${esc(r.t)}</div>
+document.getElementById("roles").innerHTML=ROLES.map((r,i)=>`<article class="role${i%2?" flip":""}${r.bc?" bc":""}" data-dot="${esc(r.dot)}">
+${r.bc?BCSVG:""}<div class="info"><div class="when fx">${i?esc(r.yr):"Now · "+esc(r.yr)}</div><h3 class="co fx dec">${esc(r.co)}</h3><div class="title fx">${esc(r.t)}</div>
 <ul>${r.b.map(x=>`<li class="fx">${esc(x)}</li>`).join("")}</ul></div>
 <div class="out"><div class="big fx dec">${esc(r.big)}</div><p class="cap fx">${esc(r.cap)}</p>${r.how?`<button class="howbtn fx" type="button" aria-expanded="false">How? <span>+</span></button><p class="how">${esc(r.how)}</p>`:""}</div>
 ${r.areas?`<div class="areas">${r.areas.map(a=>`<div class="fx"><h4>${esc(a[0])}</h4></div>`).join("")}</div>`:""}</article>`).join("");
@@ -426,9 +439,9 @@ function build(force){
    for(let k=0;k<wp.length-1;k++){const[ya,xa]=wp[k],[yb,xb]=wp[k+1];seg(ya,yb,t=>xa+(xb-xa)*(1-Math.cos(Math.PI*t))/2)}continue}
   const s=i%2?1:-1,Ai=Math.min(A,(knots[i+1].y-knots[i].y)*.42);seg(knots[i].y,knots[i+1].y,t=>cx+s*Ai*Math.sin(t*Math.PI))}
  const s=(knots.length-1)%2?1:-1,Ae=Math.min(A,(endY-knots[knots.length-1].y)*.42);seg(knots[knots.length-1].y,endY,t=>cx+s*Ae*Math.sin(t*Math.PI));
- const sumEl=document.getElementById("sum"),sr=sumEl.getBoundingClientRect(),spl=page.getBoundingClientRect().left,endY2=wideD?rel(sumEl)+sumEl.offsetHeight*.5:rel(sumEl)-70,exx=(wideD||s<=0)?Math.min(W-30,sr.right-spl+70):Math.max(30,sr.left-spl-70);
+ const rvI=document.querySelector(".reveal img"),sr=rvI.getBoundingClientRect(),spl=page.getBoundingClientRect().left,endY2=wideD?rel(rvI)+rvI.offsetHeight*.14:rel(rvI)-60,exx=wideD?Math.min(W-30,sr.right-spl+80):Math.min(W-40,sr.right-spl+10);
  if(wideD){seg(endY,degB,t=>cx);const fm=document.querySelector(".formed"),fB=rel(fm)+fm.offsetHeight,tl=document.querySelector(".tools"),tB=rel(tl)+tl.offsetHeight,cT=rel(document.getElementById("certs"))-10,lx=30,
-   wp=[[degB,cx],[cT,W-30],[tB,W-30],[endY2,exx]];for(let k=0;k<wp.length-1;k++){const[ya,xa]=wp[k],[yb,xb]=wp[k+1];seg(ya,yb,t=>xa+(xb-xa)*(1-Math.cos(Math.PI*t))/2)}}else seg(endY,endY2,t=>cx+(exx-cx)*Math.sin(t*Math.PI/2));
+   wp=[[degB,cx],[cT,W-30],[tB,W-30],[endY2-280,W-30],[endY2,exx]];for(let k=0;k<wp.length-1;k++){const[ya,xa]=wp[k],[yb,xb]=wp[k+1];seg(ya,yb,t=>xa+(xb-xa)*(1-Math.cos(Math.PI*t))/2)}}else seg(endY,endY2,t=>cx+(exx-cx)*Math.sin(t*Math.PI/2));
  P.push([exx,endY2]);
  let acc=0;for(let i=0;i<P.length;i++){if(i)acc+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);P[i][2]=acc}
  L=acc;hist=[];prevP=null;chains=null;
@@ -472,6 +485,8 @@ function build(force){
   {const yc=document.querySelector(".role .co").getBoundingClientRect(),r=W>760?74:40,yp={x:W-r*.35,y:yc.top-pt.top+yc.height*.5,r,rot:1.9,ph:2.2,notch:.35,seed:64.1};PADS=PADS.filter(o=>Math.hypot(o.x-yp.x,o.y-yp.y)>o.r+r+8);yp.spr=padSprite(yp);PADS.push(yp)}}
   if(newPads){for(let i=0;i<PADS.length;i++)for(let j=i+1;j<PADS.length;j++){const a=PADS[i],b=PADS[j];if(a.small||b.small)continue;if(Math.hypot(a.x-b.x,a.y-b.y)<(a.r+b.r)*1.45&&Math.abs(a.r-b.r)/Math.max(a.r,b.r)<.3){const u=a.y<b.y?a:b,d=u===a?b:a;u.r=Math.round(u.r*.58);u.small=1;u.x=u.x>W/2?W-u.r*.35:u.r*.35;u.y=Math.min(u.y,d.y-d.r*1.1-u.r*1.1);u.spr=padSprite(u)}}}
   if(newPads){const pt=page.getBoundingClientRect(),ob=[".quotes",".reveal"].map(q=>document.querySelector(q).getBoundingClientRect()).map(r=>({l:r.left-pt.left,t:r.top-pt.top,r:r.right-pt.left,b:r.bottom-pt.top}));PADS=PADS.filter(q=>ob.every(o=>{const dx=Math.max(o.l-q.x,0,q.x-o.r),dy=Math.max(o.t-q.y,0,q.y-o.b);return Math.hypot(dx,dy)>q.r*1.1+8}))}
+  if(newPads){const pt=page.getBoundingClientRect(),gr=[...document.querySelectorAll(".grp>div")].map(e=>{const r=e.getBoundingClientRect();return{l:r.left-pt.left,t:r.top-pt.top,r:r.left-pt.left+e.scrollWidth,b:r.bottom-pt.top}});
+  for(const q of PADS)for(const o of gr){const dx=Math.max(o.l-q.x,0,q.x-o.r),dy=Math.max(o.t-q.y,0,q.y-o.b);if(Math.hypot(dx,dy)<q.r*1.05&&q.x>o.l+40)q.x=Math.min(W-q.r*.35,o.r+q.r*1.15+20)}}
  {const ft=document.querySelector("footer"),pt2=page.getBoundingClientRect(),top=ft.getBoundingClientRect().top-pt2.top-110;PEB={y:top,c:pebbles(W,H-top)}}
  let st="";
  const d="M"+P.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join("L");

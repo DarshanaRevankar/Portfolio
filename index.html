@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>(function(){let m=null;try{m=localStorage.getItem("mode")}catch(e){}window.NIGHT=m?m==="dark":true;if(window.NIGHT)document.documentElement.classList.add("night")})()</script></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>(function(){let m=null;try{m=localStorage.getItem("mode")}catch(e){}window.NIGHT=m?m==="dark":false;if(window.NIGHT)document.documentElement.classList.add("night")})()</script></head><body>
 <title>Darshana Revankar Portfolio</title>
 <meta name="description" content="Operations and program leader with six years of turning messy work into systems that flow. A koi pond portfolio, painted by me, built with AI.">
 <meta property="og:type" content="website">
@@ -82,8 +82,8 @@ h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.05;text-wrap:balanc
 <header class="band hero">
 <div class="wrap">
 <nav class="top" aria-label="Main">
-<a class="brand" href="#page">Darshana Revankar<span class="tag"> · inquisitive human</span></a>
-<div class="links"><a href="#work">Work</a><a href="#tools">Toolbox</a><a href="#contact">Contact</a><button class="modebtn" type="button" aria-label="Switch to light mode">☀ Light</button></div>
+<div class="lft"><button class="modebtn" type="button" aria-label="Switch to dark mode">☾ Dark</button><a class="brand" href="#page">Darshana Revankar<span class="tag"> · inquisitive human</span></a></div>
+<div class="links"><a href="#work">Work</a><a href="#tools">Toolbox</a><a href="#contact">Contact</a></div>
 </nav>
 <h1>I take messy work and make it <em>flow.</em></h1>
 <p class="lede"><b>Operations and program leader</b> with six years of turning scattered requests, tools and teams into systems that run without babysitting. I question my own work until the answer is obvious, then let AI speed up the build.</p>
@@ -367,7 +367,8 @@ html.night .howbtn,html.night .okrbtn,html.night .mdiag,html.night .ytab,html.ni
 html.night .quotes figure{border-left-color:#5fd3c0!important}
 html.night .when,html.night .deg .lvl,html.night .certs h3,html.night .beyond h3,html.night .earlier h4,html.night .grp h3,html.night .card dt{color:#5fd3c0!important}
 html.night body,html.night .top,html.night #page{transition:background-color .5s,color .5s}
-.modebtn{font:600 13px "Sora",system-ui,sans-serif;border:1px solid rgba(13,95,91,.35);background:rgba(238,244,242,.7);color:#0d5f5b;border-radius:999px;padding:6px 12px;cursor:pointer;margin-left:6px}
+.modebtn{font:600 13px "Sora",system-ui,sans-serif;border:1px solid rgba(13,95,91,.35);background:rgba(238,244,242,.7);color:#0d5f5b;border-radius:999px;padding:6px 12px;cursor:pointer;flex:none}
+.lft{display:flex;align-items:center;gap:14px}.lft .brand{min-width:0}@media(max-width:600px){.lft{flex-wrap:wrap;gap:12px}}
 html.night .modebtn{background:rgba(8,30,27,.72);color:#d9ec7a;border-color:rgba(95,211,192,.55)}
 
 .grp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px 48px}

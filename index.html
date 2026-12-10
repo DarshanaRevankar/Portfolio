@@ -460,7 +460,7 @@ const cw=WORDS.map((w,i)=>{const e=document.createElement("span");e.className="c
 const pc=document.getElementById("pads"),pd=pc.getContext("2d");let PADS=[],lastAmb=0,PEB=null;
 const page=document.getElementById("page"),sky=document.getElementById("sky"),fxc=document.getElementById("fx"),g=fxc.getContext("2d");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const fxEls=[...document.querySelectorAll(".fx")].map(el=>({el,y:0,on:false,lead:el.closest("#ai")?280:el.closest(".earlier")?600:el.closest("#tools")?650:el.closest("#edu")?450:el.closest(".areas")?420:el.closest(".role")&&el.closest(".role")===document.querySelector(".role")?520:el.closest(".role")&&el.closest(".role")===[...document.querySelectorAll(".role")].pop()?700:el.id==="reveal"&&innerWidth<=760?650:60}));
+const fxEls=[...document.querySelectorAll(".fx")].map(el=>({el,y:0,on:false,lead:el.closest("#ai")?280:el.closest(".earlier")?600:el.closest("#tools")?650:el.closest("#edu")?450:el.closest(".areas")?420:el.closest(".role")&&el.closest(".role")===document.querySelector(".role")?520:el.closest(".role")&&el.closest(".role")===[...document.querySelectorAll(".role")].pop()?700:el.closest(".role")?520:el.id==="reveal"&&innerWidth<=760?650:60}));
 const POOL="0123456789ABCDEFGHJKMNPQRSTUVWXYZ";
 let P=[],L=0,dots=[],sorted=null,W=0,vw=0,vh=0,dpr=1,tgt=0,cur=-1,last=null,parts=[];
 

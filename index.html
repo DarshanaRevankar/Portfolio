@@ -73,7 +73,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.05;text-wrap:balanc
 .fixit b{width:100%;font:600 13px 'Sora',system-ui,sans-serif;color:var(--gold);margin-bottom:2px}
 .fixit .st{padding:6px 12px;border-radius:999px;background:var(--cyan);color:#fff;font-size:14px;line-height:1.3}
 .fixit .ar{color:var(--mute)}
-.hint{color:var(--mute);font-size:15px;margin:10px 0 0}
+.hint{color:var(--cyan);font-size:15px;font-weight:600;margin:10px 0 0}
 
 .sortcap{position:absolute;right:0;bottom:0;font-size:15px;color:var(--gold);opacity:0;transition:opacity .4s .5s}
 .chaos.sorted .sortcap{opacity:1}
@@ -88,7 +88,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.05;text-wrap:balanc
 <h1>I take messy work and make it <em>flow.</em></h1>
 <p class="lede"><b>Operations and program leader</b> with six years of turning scattered requests, tools and teams into systems that run without babysitting. I question my own work until the answer is obvious, then let AI speed up the build.</p>
 <div class="chaos" id="chaos" aria-label="Typical messy work, sorted as you scroll"></div>
-<p class="hint">👆 Click any word above to see how I'd untangle it.</p>
+<p class="hint">Click any word above to see how I'd untangle it.</p>
 </div>
 </header>
 
@@ -359,14 +359,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <script>
 {
 const ROLES=[
-{yr:"2025 – now",dot:"2025",co:"Yunity",t:"Head of Process Operations",big:"6",how:"Each area has a clear owner, a written process and a working system behind it.",cap:"areas I own end to end for the companies Yunity supports across its ecosystem.",
+{yr:"2025 – now",dot:"2025",co:"Yunity",t:"Head of Process Operations",big:"6",how:"I set the operating model for each area: who owns it, how work flows and the dashboard that proves it is working. Then I hand it over so it runs without me.",cap:"areas I own end to end for the companies Yunity supports across its ecosystem.",
  b:["Running process, operations and tooling across the Yunity ecosystem, and advising companies on operations, from GPU compute to investor onboarding","Running investor operations end to end: portal setup, onboarding, legal documents, compliance and the admin that keeps investors looked after once they're in","Consolidating workflows onto the tools the ecosystem already lives in, so teams can retire the ones they've outgrown"],
  areas:[["Investor operations","Investor portal, onboarding flow, investor communications and the admin that keeps the fund running."],["Compliance & SOC 2 readiness","Legal document templates across entities, KYC, information security and business continuity policies, vendor security reviews and insurance."],["Marketing & HR","Company websites, LinkedIn and thought-leadership content, event material, HR policies and the team time-off flow."],["Process & automation","Intake, approval and request flows that route work to the right owner, no chasing required."],["Systems & dashboards","Asset tracking, usage and partnership dashboards, and request forms, built and maintained in-house."],["Finance workflows","Expense and accounts payable policies, invoice approvals, pricing analysis and the asset register."]]},
-{yr:"2023 – 2025",dot:"2024",co:"ULedger",t:"Process Operations Specialist → Technical Program Manager",big:"21",how:"Sprints, standups and DORA metrics gave 21 engineers a predictable shipping rhythm.",cap:"engineers led through agile delivery of blockchain and AI products.",
+{yr:"2023 – 2025",dot:"2024",co:"ULedger",t:"Process Operations Specialist → Technical Program Manager",big:"21",how:"DORA delivery metrics showed progress live, so we cut status meetings back, gave the team that time back and shipped on a predictable cadence.",cap:"engineers led through agile delivery of blockchain and AI products.",
  b:["Ran company-wide programs across engineering, product, sales and marketing, with the processes and automations to keep them moving","Task completion up 30% with a DORA-based delivery analytics framework","SOC 2 workstreams steered alongside external auditors","Blockchain process diagrams co-built with engineers, so non-technical teams and clients could see how the product actually works"]},
-{yr:"2023",dot:"2023",co:"ULedger",t:"Operations Associate (internship)",big:"70+",how:"Each repeat task got one owner, one trigger and one place to check it.",cap:"workflows automated with AI-powered tools, KPIs and permission controls.",
+{yr:"2023",dot:"2023",co:"ULedger",t:"Operations Associate (internship)",big:"70+",how:"I audited where hours were leaking across teams, ranked the fixes by impact and automated the top 70+, each with a clear owner and access controls.",cap:"workflows automated with AI-powered tools, KPIs and permission controls.",
  b:["Operational efficiency up 45% through dashboards that surfaced what mattered","Onboarding time cut 60% with a Leapsome training framework","Cross-functional collaboration efficiency up 50%"]},
-{yr:"2021",dot:"2021",co:"Accenture",t:"Senior Process Associate · client Verizon",big:"+90%",how:"I traced billing errors to their source and fixed the data at the root.",cap:"uplift in billing data accuracy.",
+{yr:"2021",dot:"2021",co:"Accenture",t:"Senior Process Associate · client Verizon",big:"+90%",how:"I traced recurring billing errors back to the source data, fixed the root cause instead of the symptoms and added checks so they stayed fixed.",cap:"uplift in billing data accuracy.",
  b:["Led four billing research projects","Process time cut 20% after a time and motion study","Recognised as the subject-matter expert for billing research"]}
 ];
 const TOOLS=[
@@ -685,7 +685,7 @@ function loop(now){
  requestAnimationFrame(loop);
 }
 
-{const FIX={"missed deadlines": ["Clear owners & dates", "Weekly status rhythm", "Automatic reminders"], "audit findings": ["Map the gaps", "Policies & evidence", "Recurring checks"], "billing errors": ["Trace the flow", "Fix the source data", "Approval checkpoints"], "slow onboarding": ["Map day one", "Checklist & templates", "Automated welcome flow"], "no visibility": ["Pick the few metrics", "One dashboard", "Weekly review"], "budget overruns": ["Track spend live", "Approval limits", "Monthly variance check"], "key-person risk": ["Document the how", "Cross-train a backup", "Shared runbooks"], "who decides?": ["Name the owner", "Decision log", "Escalation path"], "rework": ["Find the root cause", "Fix the handoff", "Check before done"], "no SOP": ["Watch it done once", "Write the SOP", "Train and refine"], "launch delays": ["Milestones", "Daily blocker check", "Go-live checklist"], "compliance gaps": ["List the requirements", "Assign owners", "Evidence on a schedule"]};const box=document.createElement("div");box.className="fixit";box.setAttribute("role","status");chaos.appendChild(box);let curW=null;
+{const FIX={"missed deadlines": ["One owner per deliverable", "Every commitment visible", "Weekly risk review, not status updates"], "audit findings": ["Map gaps to owners", "Fix the process, not the finding", "Evidence collected continuously"], "billing errors": ["Trace errors to the source", "Fix the data at the root", "Checkpoints before money moves"], "slow onboarding": ["Define what day-30 success looks like", "Self-serve templates & checklists", "Automated, measured onboarding"], "no visibility": ["Agree the 3 metrics that matter", "One live dashboard", "Weekly decisions made from data"], "budget overruns": ["Spend tracked in real time", "Approval limits by role", "Monthly variance review with owners"], "key-person risk": ["Map who knows what", "Document & cross-train", "No single point of failure"], "who decides?": ["Clear decision rights", "A decision log everyone sees", "A fast escalation path"], "rework": ["Find where handoffs break", "Agree 'done' upfront", "Quality checks built into the flow"], "no SOP": ["Capture how the best person does it", "Turn it into a living SOP", "Train, measure, refine"], "launch delays": ["Work back from the launch date", "Surface blockers daily", "Go/no-go checklist with owners"], "compliance gaps": ["Map requirements to controls", "An owner for every control", "Audit-ready evidence on a schedule"]};const box=document.createElement("div");box.className="fixit";box.setAttribute("role","status");chaos.appendChild(box);let curW=null;
  const show=c=>{const st=FIX[c.e.textContent]||FIX[c.e.dataset.o];if(!st)return;cw.forEach(o=>o.e.classList.remove("act"));if(curW===c){box.classList.remove("on");curW=null;return}curW=c;c.e.classList.add("act");
   box.innerHTML=`<b>Untangling: ${esc(c.e.textContent)}</b>`+st.map((t,i)=>(i?'<span class="ar">→</span>':'')+`<span class="st">${esc(t)}</span>`).join("");
   const cr=chaos.getBoundingClientRect(),er=c.e.getBoundingClientRect();box.classList.add("on");const bw=box.offsetWidth,bh=box.offsetHeight;

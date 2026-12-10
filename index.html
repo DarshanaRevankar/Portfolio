@@ -212,7 +212,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.05;text-wrap:balanc
 .dot.lit .halo{opacity:1}
 .dot.lit .core{fill:#0d5f5b;stroke:#eef4f2}
 
-.earlier{margin-top:clamp(110px,16vh,170px);max-width:640px}
+.earlier{margin-top:clamp(110px,16vh,170px);max-width:640px}@media(min-width:900px){.earlier li span{white-space:nowrap}}.earlier .nw{font-style:normal;white-space:nowrap}
 .earlier h4{margin:0 0 14px;color:var(--gold);font-size:15px;font-weight:600}
 .earlier ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .earlier li{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-size:17px}
@@ -227,9 +227,9 @@ h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.05;text-wrap:balanc
 </div>
 <div id="roles"></div>
 <div class="earlier"><h4 class="fx">Earlier</h4><ul>
-<li class="fx"><b>Clayo Technologies (Flynote)</b><span>Operations Associate · Bangalore · Jun 2019 – Jun 2020</span></li>
-<li class="fx"><b>Clearsharp Technology (ClearTax)</b><span>Business Development Intern (Strategic Partnerships) · Bangalore · Mar 2019 – Jun 2019</span></li>
-<li class="fx"><b>Belgaum Aqua Valves</b><span>Trainee Engineer · Belgaum · Jan 2019 – Mar 2019</span></li></ul></div>
+<li class="fx"><b>Clayo Technologies (Flynote)</b><span>Operations Associate · Bangalore · <i class="nw">Jun 2019 – Jun 2020</i></span></li>
+<li class="fx"><b>Clearsharp Technology (ClearTax)</b><span>Business Development Intern (Strategic Partnerships) · Bangalore · <i class="nw">Mar 2019 – Jun 2019</i></span></li>
+<li class="fx"><b>Belgaum Aqua Valves</b><span>Trainee Engineer · Belgaum · <i class="nw">Jan 2019 – Mar 2019</i></span></li></ul></div>
 </div>
 </section>
 
@@ -421,7 +421,7 @@ footer .wrap{position:relative;z-index:5;padding-top:30px;display:flex;justify-c
 .reveal p{font-size:19px;line-height:1.6}
 .reveal p b{display:block;font-size:clamp(26px,3vw,36px);line-height:1.15;letter-spacing:-.02em;margin-bottom:12px}
 @media(max-width:760px){.reveal{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.reveal p{font-size:17px}.reveal p b{font-size:clamp(17px,5.6vw,24px);white-space:nowrap}}
-.reveal img{width:min(78vw,380px);height:auto;border-radius:6px;box-shadow:0 24px 60px rgba(16,40,40,.28);transform:rotate(-.6deg)}
+.reveal img{width:min(78vw,380px);height:auto;border-radius:6px;box-shadow:0 24px 60px rgba(16,40,40,.28)}
 .reveal.fx{opacity:0;transform:translateY(30px) scale(.96);transition:opacity 1.6s ease,transform 1.6s cubic-bezier(.2,.9,.25,1)}
 .reveal.fx.on{opacity:1;transform:none}
 .reveal p{margin:0;color:var(--mute);max-width:36ch}.reveal p b{color:var(--ink);font-weight:600}
@@ -512,7 +512,7 @@ const cw=WORDS.map((w,i)=>{const e=document.createElement("span");e.className="c
 const pc=document.getElementById("pads"),pd=pc.getContext("2d");let PADS=[],lastAmb=0,PEB=null;
 const page=document.getElementById("page"),sky=document.getElementById("sky"),fxc=document.getElementById("fx"),g=fxc.getContext("2d");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const fxEls=[...document.querySelectorAll(".fx")].map(el=>({el,y:0,on:false,lead:el.closest("#ai")?280:el.closest(".earlier")?360:el.closest("#tools")?650:el.closest("#edu")?450:el.closest(".areas")?420:el.closest(".role")&&el.closest(".role")===document.querySelector(".role")?520:el.closest(".role")&&el.closest(".role")===[...document.querySelectorAll(".role")].pop()?400:el.closest(".role")?520:el.id==="reveal"&&innerWidth<=760?650:60}));
+const fxEls=[...document.querySelectorAll(".fx")].map(el=>({el,y:0,on:false,lead:el.classList.contains("stats")?340:el.closest(".quotes")?200:el.closest("#ai")?280:el.closest(".earlier")?360:el.closest("#tools")?650:el.closest("#edu")?450:el.closest(".areas")?420:el.closest(".role")&&el.closest(".role")===document.querySelector(".role")?520:el.closest(".role")&&el.closest(".role")===[...document.querySelectorAll(".role")].pop()?400:el.closest(".role")?520:el.id==="reveal"&&innerWidth<=760?650:60}));
 const POOL="0123456789ABCDEFGHJKMNPQRSTUVWXYZ";
 let P=[],L=0,dots=[],sorted=null,W=0,vw=0,vh=0,dpr=1,tgt=0,cur=-1,last=null,parts=[];
 
@@ -950,7 +950,7 @@ function floor(t,fx,fy,S){const base=H2-Math.max(70,H2*.0)*0;const ftE=c.parentE
 function draw(now){const vr=c.getBoundingClientRect();if(vr.bottom<-50||vr.top>innerHeight+50){tp=now;requestAnimationFrame(draw);return}const t=now/1000,dt=Math.min(.05,(now-tp)/1000);tp=now;
  if(c.clientWidth!==W2)rs();g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W2,H2);
  const S=W2<600?.62:1;if(x===null)x=W2*.78;
- if(!red){if(window.__turn==null){x+=dir*18*dt*S;const L=150*S,R=W2-170*S;if((dir<0&&x<L)||(dir>0&&x>R)){window.__turn=0;window.__td=dir}}else{window.__turn+=dt/2.4;x+=window.__td*8*dt*S*Math.cos(Math.PI*window.__turn);if(window.__turn>=1){window.__turn=null;dir=-window.__td}}}
+ if(!red){if(window.__turn==null){x+=dir*40*dt*S;const L=150*S,R=W2-170*S;if((dir<0&&x<L)||(dir>0&&x>R)){window.__turn=0;window.__td=dir}}else{window.__turn+=dt/1.6;x+=window.__td*14*dt*S*Math.cos(Math.PI*window.__turn);if(window.__turn>=1){window.__turn=null;dir=-window.__td}}}
  {const tt=window.__turn,from=window.__td||dir;face=tt==null?dir:(Math.cos(Math.PI*tt)*from)}
  const ft=c.parentElement,fh=ft?ft.clientHeight:80,y=H2-fh-135*S+Math.sin(t*.9)*7*S;
  // light first (behind fish)
@@ -969,7 +969,7 @@ function draw(now){const vr=c.getBoundingClientRect();if(vr.bottom<-50||vr.top>i
 requestAnimationFrame(draw)})();
 
 (()=>{const st=document.querySelector(".stats");if(!st)return;const bs=[...st.querySelectorAll("b")].map(b=>{const m=b.textContent.match(/^(\D*)(\d+)(.*)$/);return m?{b,pre:m[1],n:+m[2],suf:m[3]}:null}).filter(Boolean);let run=0;
- const go=()=>{const id=++run,t0=performance.now();bs.forEach(o=>o.b.textContent=o.pre+"0"+o.suf);const step=now=>{if(id!==run)return;const k=Math.min(1,(now-t0)/1600),e=1-Math.pow(1-k,3);bs.forEach(o=>o.b.textContent=o.pre+Math.round(o.n*e)+o.suf);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+ const go=()=>{const id=++run,t0=performance.now();bs.forEach(o=>o.b.textContent=o.pre+"0"+o.suf);const step=now=>{if(id!==run)return;const k=Math.min(1,(now-t0)/1100),e=1-Math.pow(1-k,3);bs.forEach(o=>o.b.textContent=o.pre+Math.round(o.n*e)+o.suf);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
  let was=st.classList.contains("on");new MutationObserver(()=>{const on=st.classList.contains("on");if(on&&!was)go();if(!on){run++;}was=on}).observe(st,{attributes:true,attributeFilter:["class"]})})();
 {const mb=document.querySelector(".modebtn");const lab=()=>{mb.textContent=window.NIGHT?"☀ Light":"☾ Dark";mb.setAttribute("aria-label",window.NIGHT?"Switch to light mode":"Switch to dark mode")};lab();
  mb.addEventListener("click",()=>{window.NIGHT=!window.NIGHT;document.documentElement.classList.toggle("night",window.NIGHT);try{localStorage.setItem("mode",window.NIGHT?"dark":"light")}catch(e){}lab();if(window.__setDeep)window.__setDeep()})}

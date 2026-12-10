@@ -493,8 +493,8 @@ function build(force){
  for(let i=0;i<knots.length-1;i++){const ar=roleEls[i].querySelector(".areas");
   if(ar){const aT2=rel(ar),aB2=aT2+ar.offsetHeight,lx=30,wp=[[knots[i].y,cx],[aT2,lx],[aB2,lx],[knots[i+1].y,cx]];
    for(let k=0;k<wp.length-1;k++){const[ya,xa]=wp[k],[yb,xb]=wp[k+1];seg(ya,yb,t=>xa+(xb-xa)*(1-Math.cos(Math.PI*t))/2)}continue}
-  const s=i%2?1:-1,Ai=Math.min(A,(knots[i+1].y-knots[i].y)*.42);seg(knots[i].y,knots[i+1].y,t=>cx+s*Ai*Math.sin(t*Math.PI))}
- const s=(knots.length-1)%2?1:-1,Ae=Math.min(A,(endY-knots[knots.length-1].y)*.42);seg(knots[knots.length-1].y,endY,t=>cx+s*Ae*Math.sin(t*Math.PI));}
+  const s=i%2?1:-1,Ai=Math.min(W*.045,(knots[i+1].y-knots[i].y)*.42);seg(knots[i].y,knots[i+1].y,t=>cx+s*Ai*(1-Math.cos(2*Math.PI*t))/2)}
+ const s=(knots.length-1)%2?1:-1,Ae=Math.min(W*.045,(endY-knots[knots.length-1].y)*.42);seg(knots[knots.length-1].y,endY,t=>cx+s*Ae*(1-Math.cos(2*Math.PI*t))/2);}
  const rvI=document.querySelector(".reveal img"),sr=rvI.getBoundingClientRect(),spl=page.getBoundingClientRect().left,endY2=wideD?rel(rvI)+rvI.offsetHeight*.14:rel(rvI)-60,exx=wideD?Math.min(W-30,sr.right-spl+80):Math.min(W-40,sr.right-spl+10);
  if(wideD){seg(endY,degB,t=>cx);const fm=document.querySelector(".formed"),fB=rel(fm)+fm.offsetHeight,tl=document.querySelector(".tools"),tB=rel(tl)+tl.offsetHeight,cT=rel(document.getElementById("certs"))-10,lx=30,
    wp=[[degB,cx],[cT,W-30],[tB,W-30],[endY2-280,W-30],[endY2,exx]];for(let k=0;k<wp.length-1;k++){const[ya,xa]=wp[k],[yb,xb]=wp[k+1];seg(ya,yb,t=>xa+(xb-xa)*(1-Math.cos(Math.PI*t))/2)}}else{const e=W-14,l=14,cT2=rel(document.getElementById("certs")),tT=rel(document.querySelector(".tools")),eT=rel(document.querySelector(".end")),

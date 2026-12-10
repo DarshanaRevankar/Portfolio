@@ -951,7 +951,7 @@ function floor(t,fx,fy,S){const base=H2-Math.max(70,H2*.0)*0;const ftE=c.parentE
 function draw(now){const vr=c.getBoundingClientRect();if(vr.bottom<-50||vr.top>innerHeight+50){tp=now;requestAnimationFrame(draw);return}const t=now/1000,dt=Math.min(.05,(now-tp)/1000);tp=now;
  if(c.clientWidth!==W2)rs();g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W2,H2);
  const S=W2<600?.62:1;if(x===null)x=W2*.78;
- if(!red){if(window.__turn==null){x+=dir*40*dt*S;const L=150*S,R=W2-170*S;if((dir<0&&x<L)||(dir>0&&x>R)){window.__turn=0;window.__td=dir}}else{window.__turn+=dt/1.6;x+=window.__td*14*dt*S*Math.cos(Math.PI*window.__turn);if(window.__turn>=1){window.__turn=null;dir=-window.__td}}}
+ if(!red){if(window.__turn==null){x+=dir*62*dt*S;const L=150*S,R=W2-170*S;if((dir<0&&x<L)||(dir>0&&x>R)){window.__turn=0;window.__td=dir}}else{window.__turn+=dt/1.3;x+=window.__td*20*dt*S*Math.cos(Math.PI*window.__turn);if(window.__turn>=1){window.__turn=null;dir=-window.__td}}}
  {const tt=window.__turn,from=window.__td||dir;face=tt==null?dir:(Math.cos(Math.PI*tt)*from)}
  const ft=c.parentElement,fh=ft?ft.clientHeight:80,y=H2-fh-135*S+Math.sin(t*.9)*7*S;
  // light first (behind fish)

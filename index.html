@@ -496,7 +496,7 @@ function build(force){
  const rvI=document.querySelector(".reveal img"),sr=rvI.getBoundingClientRect(),spl=page.getBoundingClientRect().left,endY2=wideD?rel(rvI)+rvI.offsetHeight*.14:rel(rvI)-60,exx=wideD?Math.min(W-30,sr.right-spl+80):Math.min(W-40,sr.right-spl+10);
  if(wideD){seg(endY,degB,t=>cx);const fm=document.querySelector(".formed"),fB=rel(fm)+fm.offsetHeight,tl=document.querySelector(".tools"),tB=rel(tl)+tl.offsetHeight,cT=rel(document.getElementById("certs"))-10,lx=30,
    wp=[[degB,cx],[cT,W-30],[tB,W-30],[endY2-280,W-30],[endY2,exx]];for(let k=0;k<wp.length-1;k++){const[ya,xa]=wp[k],[yb,xb]=wp[k+1];seg(ya,yb,t=>xa+(xb-xa)*(1-Math.cos(Math.PI*t))/2)}}else{const e=W-14,l=14,cT2=rel(document.getElementById("certs")),tT=rel(document.querySelector(".tools")),eT=rel(document.querySelector(".end")),
-   wp=[[endY,e],[degB,e],[cT2-70,e],[cT2-10,l],[tT-90,l],[tT-30,e],[eT-90,e],[eT-30,l],[endY2-160,l],[endY2,exx]].filter((p,k,A)=>k===0||p[0]>A[k-1][0]);
+   wp=[[endY,e],[degB,e],[eT-90,e],[eT-30,l],[endY2-160,l],[endY2,exx]].filter((p,k,A)=>k===0||p[0]>A[k-1][0]);
    for(let k=0;k<wp.length-1;k++){const[ya,xa]=wp[k],[yb,xb]=wp[k+1];seg(ya,yb,t=>xa+(xb-xa)*(1-Math.cos(Math.PI*t))/2)}}
  P.push([exx,endY2]);
  let acc=0;for(let i=0;i<P.length;i++){if(i)acc+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);P[i][2]=acc}

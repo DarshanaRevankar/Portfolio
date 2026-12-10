@@ -408,7 +408,8 @@ function build(force){
   {const ct=document.querySelector(".contact"),ask=document.querySelector(".ask"),ly=ct.getBoundingClientRect().top-pt.top,at=ask.getBoundingClientRect().top-pt.top,ar=ask.getBoundingClientRect().right-pt.left;
    for(const q of PADS)if(q.y>ly&&q.y<at+40&&q.x-q.r<ar+20){const room=(at-ly-24)/2.3;if(room>=22){q.r=Math.min(q.r,room);q.y=ly+q.r*1.15+12;q.spr=padSprite(q)}else{q.y=ly-q.r*1.15-16}}}
   {const fh=document.querySelector(".formed h2").getBoundingClientRect(),r=W>760?48:34,ep={x:W-r*.35,y:fh.top-pt.top-r*1.6,r,rot:3.6,ph:.7,notch:.35,seed:77.7};PADS=PADS.filter(o=>Math.hypot(o.x-ep.x,o.y-ep.y)>o.r+r+8);ep.spr=padSprite(ep);PADS.push(ep)}
-  {const yc=document.querySelector(".role .co").getBoundingClientRect(),r=W>760?48:34,yp={x:W-r*.35,y:yc.top-pt.top+yc.height*.5,r,rot:1.9,ph:2.2,notch:.35,seed:64.1};PADS=PADS.filter(o=>Math.hypot(o.x-yp.x,o.y-yp.y)>o.r+r+8);yp.spr=padSprite(yp);PADS.push(yp)}}
+  {const yc=document.querySelector(".role .co").getBoundingClientRect(),r=W>760?74:40,yp={x:W-r*.35,y:yc.top-pt.top+yc.height*.5,r,rot:1.9,ph:2.2,notch:.35,seed:64.1};PADS=PADS.filter(o=>Math.hypot(o.x-yp.x,o.y-yp.y)>o.r+r+8);yp.spr=padSprite(yp);PADS.push(yp)}}
+  if(newPads){for(let i=0;i<PADS.length;i++)for(let j=i+1;j<PADS.length;j++){const a=PADS[i],b=PADS[j];if(a.small||b.small)continue;if(Math.hypot(a.x-b.x,a.y-b.y)<(a.r+b.r)*1.45&&Math.abs(a.r-b.r)/Math.max(a.r,b.r)<.3){const u=a.y<b.y?a:b,d=u===a?b:a;u.r=Math.round(u.r*.58);u.small=1;u.x=u.x>W/2?W-u.r*.35:u.r*.35;u.y=Math.min(u.y,d.y-d.r*1.1-u.r*1.1);u.spr=padSprite(u)}}}
  {const ft=document.querySelector("footer"),pt2=page.getBoundingClientRect(),top=ft.getBoundingClientRect().top-pt2.top-110;PEB={y:top,c:pebbles(W,H-top)}}
  let st="";
  const d="M"+P.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join("L");

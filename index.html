@@ -747,7 +747,7 @@ function loop(now){
  water(t);
  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,vw,vh);
  if(P.length){
-  cur+=(tgt-cur)*.08;
+  if(Math.abs(scrollY-(window.__lsy??-1))>.5){window.__lsy=scrollY;update()}cur+=(tgt-cur)*(1-Math.exp(-dt*7.5));if(Math.abs(tgt-cur)<.3)cur=tgt;
   const p=atL(cur),off=page.getBoundingClientRect().top;
   if(!hist.length)seedHist();
   const spd=prevP?Math.hypot(p.x-prevP.x,p.y-prevP.y):0;prevP={x:p.x,y:p.y};

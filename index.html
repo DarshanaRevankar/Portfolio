@@ -368,7 +368,7 @@ footer .wrap{position:relative;z-index:5;padding-top:30px;display:flex;justify-c
 .reveal{margin-top:clamp(80px,12vh,130px);display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,64px);width:min(100%,960px);text-align:left}
 .reveal p{font-size:19px;line-height:1.6}
 .reveal p b{display:block;font-size:clamp(26px,3vw,36px);line-height:1.15;letter-spacing:-.02em;margin-bottom:12px}
-@media(max-width:760px){.reveal{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.reveal p{font-size:17px}}
+@media(max-width:760px){.reveal{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.reveal p{font-size:17px}.reveal p b{font-size:clamp(17px,5.6vw,24px);white-space:nowrap}}
 .reveal img{width:min(78vw,380px);height:auto;border-radius:6px;box-shadow:0 24px 60px rgba(16,40,40,.28);transform:rotate(-1.5deg)}
 .reveal.fx{opacity:0;transform:translateY(30px) scale(.96);transition:opacity 1.6s ease,transform 1.6s cubic-bezier(.2,.9,.25,1)}
 .reveal.fx.on{opacity:1;transform:none}
@@ -484,15 +484,19 @@ function build(force){
   const wp=[[y0,sx],[cT,W*.74],[cB,W*.2],[aT,W-30],[aB,W-30],[knots[0].y,cx]];
   for(let k=0;k<wp.length-1;k++){const[ya,xa]=wp[k],[yb,xb]=wp[k+1];seg(ya,yb,t=>xa+(xb-xa)*(1-Math.cos(Math.PI*t))/2)}}
  const roleEls=[...document.querySelectorAll(".role")];
+ if(!wideD&&roleEls.length>=4){const e=W-14,l=14,ar=roleEls[0].querySelector(".areas"),aT=rel(ar),aB=aT+ar.offsetHeight,r2B=rel(roleEls[2])+roleEls[2].offsetHeight,gp=document.querySelector(".gapyr"),gT=gp?rel(gp):r2B+40,gB=gp?gT+gp.offsetHeight:gT+40,r3B=rel(roleEls[3])+roleEls[3].offsetHeight,edT=rel(document.getElementById("edu"));
+  const wpm=[[knots[0].y,cx],[aT,30],[aB,30],[aB+110,e],[r2B,e],[gB,l],[r3B,l],[edT-30,l],[edT+60,e],[endY,e]].filter((p,k,A)=>k===0||p[0]>A[k-1][0]);
+  for(let k=0;k<wpm.length-1;k++){const[ya,xa]=wpm[k],[yb,xb]=wpm[k+1];seg(ya,yb,t=>xa+(xb-xa)*(1-Math.cos(Math.PI*t))/2)}}
+ else{
  for(let i=0;i<knots.length-1;i++){const ar=roleEls[i].querySelector(".areas");
   if(ar){const aT2=rel(ar),aB2=aT2+ar.offsetHeight,lx=30,wp=[[knots[i].y,cx],[aT2,lx],[aB2,lx],[knots[i+1].y,cx]];
    for(let k=0;k<wp.length-1;k++){const[ya,xa]=wp[k],[yb,xb]=wp[k+1];seg(ya,yb,t=>xa+(xb-xa)*(1-Math.cos(Math.PI*t))/2)}continue}
   const s=i%2?1:-1,Ai=Math.min(A,(knots[i+1].y-knots[i].y)*.42);seg(knots[i].y,knots[i+1].y,t=>cx+s*Ai*Math.sin(t*Math.PI))}
- const s=(knots.length-1)%2?1:-1,Ae=Math.min(A,(endY-knots[knots.length-1].y)*.42);seg(knots[knots.length-1].y,endY,t=>cx+s*Ae*Math.sin(t*Math.PI));
+ const s=(knots.length-1)%2?1:-1,Ae=Math.min(A,(endY-knots[knots.length-1].y)*.42);seg(knots[knots.length-1].y,endY,t=>cx+s*Ae*Math.sin(t*Math.PI));}
  const rvI=document.querySelector(".reveal img"),sr=rvI.getBoundingClientRect(),spl=page.getBoundingClientRect().left,endY2=wideD?rel(rvI)+rvI.offsetHeight*.14:rel(rvI)-60,exx=wideD?Math.min(W-30,sr.right-spl+80):Math.min(W-40,sr.right-spl+10);
  if(wideD){seg(endY,degB,t=>cx);const fm=document.querySelector(".formed"),fB=rel(fm)+fm.offsetHeight,tl=document.querySelector(".tools"),tB=rel(tl)+tl.offsetHeight,cT=rel(document.getElementById("certs"))-10,lx=30,
    wp=[[degB,cx],[cT,W-30],[tB,W-30],[endY2-280,W-30],[endY2,exx]];for(let k=0;k<wp.length-1;k++){const[ya,xa]=wp[k],[yb,xb]=wp[k+1];seg(ya,yb,t=>xa+(xb-xa)*(1-Math.cos(Math.PI*t))/2)}}else{const e=W-14,l=14,cT2=rel(document.getElementById("certs")),tT=rel(document.querySelector(".tools")),eT=rel(document.querySelector(".end")),
-   wp=[[endY,cx],[degB,e],[cT2-70,e],[cT2-10,l],[tT-90,l],[tT-30,e],[eT-90,e],[eT-30,l],[endY2-160,l],[endY2,exx]].filter((p,k,A)=>k===0||p[0]>A[k-1][0]);
+   wp=[[endY,e],[degB,e],[cT2-70,e],[cT2-10,l],[tT-90,l],[tT-30,e],[eT-90,e],[eT-30,l],[endY2-160,l],[endY2,exx]].filter((p,k,A)=>k===0||p[0]>A[k-1][0]);
    for(let k=0;k<wp.length-1;k++){const[ya,xa]=wp[k],[yb,xb]=wp[k+1];seg(ya,yb,t=>xa+(xb-xa)*(1-Math.cos(Math.PI*t))/2)}}
  P.push([exx,endY2]);
  let acc=0;for(let i=0;i<P.length;i++){if(i)acc+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);P[i][2]=acc}

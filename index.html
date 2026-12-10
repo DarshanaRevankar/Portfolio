@@ -281,7 +281,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.05;text-wrap:balanc
 </div>
 <div class="certs" id="certs">
 <h3 class="fx">Certifications</h3>
-<div class="chips fx"><span>Salesforce Trailhead Ranger</span><span>Salesforce Sales Cloud Specialist</span><span>IBM Generative AI for Project Managers</span><span>Google Agile Project Management</span><span>Six Sigma and the Organization (Advanced), Kennesaw State</span><span>Leading Teams, University of Michigan</span><span class="more">Google AI Essentials</span><span class="more">ClickUp Expert</span><span class="more">HubSpot Revenue Operations</span><span class="more">HubSpot Sales Software</span><span class="more">Software Process &amp; Agile Practices, University of Alberta</span><span class="more">SAP S/4HANA Financial Accounting</span><button class="chipmore" type="button" aria-expanded="false">+6 more</button></div>
+<div class="chips fx"><span>Salesforce Trailhead Ranger</span><span>Salesforce Sales Cloud Specialist</span><span>IBM Generative AI for Project Managers</span><span>Google Agile Project Management</span><span>Six Sigma and the Organization (Advanced), Kennesaw State</span><span>Leading Teams, University of Michigan</span><span class="more">Google AI Essentials</span><span class="more">ClickUp Expert</span><span class="more">HubSpot Revenue Operations</span><span class="more">HubSpot Sales Software</span><span class="more">Software Process &amp; Agile Practices, University of Alberta</span><span class="more">SAP S/4HANA Financial Accounting</span><i class="brk" aria-hidden="true"></i><button class="chipmore" type="button" aria-expanded="false">+6 more</button></div>
 <p class="trail fx">Plus 4 Salesforce superbadges in approval process automation and Sales Cloud, 101 Trailhead badges and 50,600 points. <a class="art" href="https://www.salesforce.com/trailblazer/darshanarevankar" target="_blank" rel="noopener">See my Trailhead →</a></p>
 </div>
 <div class="beyond">
@@ -324,6 +324,7 @@ footer{position:relative}#angc{position:absolute;left:0;top:-300px;width:100%;he
 .bcd{max-width:620px}.bill .sg{font-size:15px;fill:#0d3f3c}.bcd .nd text,.bcd .hub text{font-size:19px}.bcd .lb{font-size:15px;font-weight:600}.yun .nd text{font-size:16px}.yun .lb{font-size:16px}
 .bcd .ln{stroke-width:1.1}.bcd .nd rect,.bcd .hub circle{stroke-width:1.3}.okr .lns,.okr .lnd{stroke-width:1.2}.okr .t{font-size:18px}
 .bcd.okr,.bcd.bill,.bcd.yun,.bcd:not(.okr):not(.bill):not(.yun){opacity:.85}@media(max-width:760px){.bcd.okr,.bcd.bill,.bcd.yun{opacity:.85}}
+.chips .brk{flex-basis:100%;height:0}.chips.all .brk{display:none}@media(min-width:900px){.chips{max-width:1160px}.chips span{font-size:14px;padding:7px 13px}}
 .grp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px 48px}
 .grp h3{font-size:16px;font-weight:600;color:var(--gold);margin:0 0 12px;letter-spacing:0}
 .grp p{margin:0;color:#2a3a3e;line-height:1.9}
@@ -331,7 +332,7 @@ footer{position:relative}#angc{position:absolute;left:0;top:-300px;width:100%;he
 </style>
 <section class="band" id="tools">
 <div class="wrap tools">
-<h2 class="fx">The toolbox</h2>
+<h2 class="fx dec">The toolbox</h2>
 <p class="fx">Whatever the stack, the job is the same: one home for the work, a clear owner and as little manual effort as possible.</p>
 <div class="grp fx" id="grp"></div>
 </div>
@@ -545,7 +546,8 @@ function build(force){
   {const fh=document.querySelector(".formed h2").getBoundingClientRect(),r=W>760?48:34,ep={x:W-r*.35,y:fh.top-pt.top-r*1.6,r,rot:3.6,ph:.7,notch:.35,seed:77.7};PADS=PADS.filter(o=>Math.hypot(o.x-ep.x,o.y-ep.y)>o.r+r+8);ep.spr=padSprite(ep);PADS.push(ep)}
   {const yc=document.querySelector(".role .co").getBoundingClientRect(),r=W>760?74:40,yp={x:W-r*.35,y:yc.top-pt.top+yc.height*.5,r,rot:1.9,ph:2.2,notch:.35,seed:64.1};PADS=PADS.filter(o=>Math.hypot(o.x-yp.x,o.y-yp.y)>o.r+r+8);yp.spr=padSprite(yp);PADS.push(yp)}}
   if(newPads){for(let i=0;i<PADS.length;i++)for(let j=i+1;j<PADS.length;j++){const a=PADS[i],b=PADS[j];if(a.small||b.small)continue;if(Math.hypot(a.x-b.x,a.y-b.y)<(a.r+b.r)*1.45&&Math.abs(a.r-b.r)/Math.max(a.r,b.r)<.3){const u=a.y<b.y?a:b,d=u===a?b:a;u.r=Math.round(u.r*.58);u.small=1;u.x=u.x>W/2?W-u.r*.35:u.r*.35;u.y=Math.min(u.y,d.y-d.r*1.1-u.r*1.1);u.spr=padSprite(u)}}}
-  if(newPads){const pt=page.getBoundingClientRect(),ob=[".quotes",".reveal"].map(q=>document.querySelector(q).getBoundingClientRect()).map(r=>({l:r.left-pt.left,t:r.top-pt.top,r:r.right-pt.left,b:r.bottom-pt.top}));PADS=PADS.filter(q=>ob.every(o=>{const dx=Math.max(o.l-q.x,0,q.x-o.r),dy=Math.max(o.t-q.y,0,q.y-o.b);return Math.hypot(dx,dy)>q.r*1.1+8}))}
+  if(newPads){const bcs=document.querySelector(".role.bc .bcd");if(bcs){const pt0=page.getBoundingClientRect(),r=bcs.getBoundingClientRect(),L=r.left-pt0.left,T=r.top-pt0.top,R=r.right-pt0.left,B=r.bottom-pt0.top;for(const q of PADS){const dx=Math.max(L-q.x,0,q.x-R),dy=Math.max(T-q.y,0,q.y-B);if(Math.hypot(dx,dy)<q.r*.9){q.r=Math.min(q.r,58);q.y=B+q.r+24;q.spr=padSprite(q)}}}}
+if(newPads){const pt=page.getBoundingClientRect(),ob=[".quotes",".reveal"].map(q=>document.querySelector(q).getBoundingClientRect()).map(r=>({l:r.left-pt.left,t:r.top-pt.top,r:r.right-pt.left,b:r.bottom-pt.top}));PADS=PADS.filter(q=>ob.every(o=>{const dx=Math.max(o.l-q.x,0,q.x-o.r),dy=Math.max(o.t-q.y,0,q.y-o.b);return Math.hypot(dx,dy)>q.r*1.1+8}))}
   if(newPads){const pt=page.getBoundingClientRect(),gr=[...document.querySelectorAll(".grp>div")].map(e=>{const r=e.getBoundingClientRect();return{l:r.left-pt.left,t:r.top-pt.top,r:r.left-pt.left+e.scrollWidth,b:r.bottom-pt.top}});
   for(const q of PADS)for(const o of gr){const dx=Math.max(o.l-q.x,0,q.x-o.r),dy=Math.max(o.t-q.y,0,q.y-o.b);if(Math.hypot(dx,dy)<q.r*1.05&&q.x>o.l+40)q.x=Math.min(W-q.r*.35,o.r+q.r*1.15+20)}}
  {const ft=document.querySelector("footer"),pt2=page.getBoundingClientRect(),top=ft.getBoundingClientRect().top-pt2.top+10;PEB={y:top,c:pebbles(W,H-top)}}

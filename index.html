@@ -481,11 +481,11 @@ function build(force){
  const seg=(ya,yb,f)=>{for(let y=ya;y<yb;y+=4)P.push([f((y-ya)/(yb-ya)),y])};
  const sx=W-30;
  {const cT=rel(chaos),cB=cT+chaos.offsetHeight,aiEl=document.getElementById("ai"),aT=rel(aiEl),aB=aT+aiEl.offsetHeight;
-  const wp=[[y0,sx],[cT,W*.74],[cB,W*.2],[aT,W-30],[aB,W-30],[knots[0].y,cx]];
+  const inT=rel(document.querySelector("#work .intro")),wp=W>760?[[y0,sx],[cT,W*.74],[cB,W*.2],[aT,W-30],[aB,W-30],[knots[0].y,cx]]:[[y0,sx],[cT,W*.74],[cB,W*.2],[aT,W-30],[aB,W-30],[Math.max(aB+40,inT-10),14]];
   for(let k=0;k<wp.length-1;k++){const[ya,xa]=wp[k],[yb,xb]=wp[k+1];seg(ya,yb,t=>xa+(xb-xa)*(1-Math.cos(Math.PI*t))/2)}}
  const roleEls=[...document.querySelectorAll(".role")];
  if(!wideD&&roleEls.length>=4){const e=W-14,l=14,ar=roleEls[0].querySelector(".areas"),aT=rel(ar),aB=aT+ar.offsetHeight,r2B=rel(roleEls[2])+roleEls[2].offsetHeight,gp=document.querySelector(".gapyr"),gT=gp?rel(gp):r2B+40,gB=gp?gT+gp.offsetHeight:gT+40,r3B=rel(roleEls[3])+roleEls[3].offsetHeight,edT=rel(document.getElementById("edu"));
-  const wpm=[[knots[0].y,cx],[aT,30],[aB,30],[aB+110,e],[r2B,e],[gB,l],[r3B,l],[edT-30,l],[edT+60,e],[endY,e]].filter((p,k,A)=>k===0||p[0]>A[k-1][0]);
+  const inT2=rel(document.querySelector("#work .intro")),wpm=[[Math.max(rel(document.getElementById("ai"))+document.getElementById("ai").offsetHeight+40,inT2-10),l],[aB,l],[aB+110,e],[r2B,e],[gB,l],[r3B,l],[edT-30,l],[edT+60,e],[endY,e]].filter((p,k,A)=>k===0||p[0]>A[k-1][0]);
   for(let k=0;k<wpm.length-1;k++){const[ya,xa]=wpm[k],[yb,xb]=wpm[k+1];seg(ya,yb,t=>xa+(xb-xa)*(1-Math.cos(Math.PI*t))/2)}}
  else{
  for(let i=0;i<knots.length-1;i++){const ar=roleEls[i].querySelector(".areas");

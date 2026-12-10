@@ -426,7 +426,7 @@ document.getElementById("roles").innerHTML=ROLES.map((r,i)=>`<article class="rol
 <ul>${r.b.map(x=>`<li class="fx">${esc(x)}</li>`).join("")}</ul></div>
 <div class="out"><div class="big fx dec">${esc(r.big)}</div><p class="cap fx">${esc(r.cap)}</p>${r.how?`<button class="howbtn fx" type="button" aria-expanded="false">How? <span>+</span></button><p class="how">${esc(r.how)}</p>`:""}${r.bc?BCSVG:""}${r.okr?OKRSVG:""}${r.bill?BILLSVG:""}${r.yun?YUNSVG:""}</div>
 ${r.areas?`<div class="areas">${r.areas.map(a=>`<div class="fx"><h4>${esc(a[0])}</h4></div>`).join("")}</div>`:""}</article>`).join("");
-{const ro=document.querySelectorAll("#roles .role");ro[ro.length-1].insertAdjacentHTML("beforebegin",`<div class="gapyr"><p><b>2022</b> · Master's in Engineering Management, UMass Lowell</p></div>`)}
+{const ro=document.querySelectorAll("#roles .role");ro[ro.length-1].insertAdjacentHTML("beforebegin",`<div class="gapyr"><p>🎓 <b>2022</b> · Master's in Engineering Management, UMass Lowell</p></div>`)}
 document.getElementById("grp").innerHTML=TOOLS.map(g=>`<div><h3>${esc(g[0])}</h3><p>${g[1]}</p></div>`).join("");
 document.querySelectorAll(".role").forEach(a=>a.querySelectorAll(".fx").forEach((e,k)=>e.style.transitionDelay=k*70+"ms"));
 

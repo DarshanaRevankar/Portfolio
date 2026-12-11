@@ -881,7 +881,7 @@ function fish(t,S,lx,ly){if(!SKIN)SKIN=skin();const tw=Math.sin(t*3)*.18;
  g.globalCompositeOperation="screen";q=g.createRadialGradient(lx+10,ly+40,8,-20,0,130);q.addColorStop(0,"rgba(255,206,130,.6)");q.addColorStop(.45,"rgba(255,170,90,.14)");q.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=q;g.fillRect(-80,-70,220,130);
  g.globalCompositeOperation="multiply";q=g.createRadialGradient(-26,-10,24,10,0,120);q.addColorStop(0,"#fff");q.addColorStop(.55,"#c8a89c");q.addColorStop(1,"#38243a");g.fillStyle=q;g.fillRect(-80,-70,220,130);
  g.globalCompositeOperation="source-over";q=g.createRadialGradient(-26,-36,2,-26,-36,24);q.addColorStop(0,"rgba(255,248,230,.55)");q.addColorStop(1,"rgba(255,248,230,0)");g.fillStyle=q;g.beginPath();g.ellipse(-24,-36,30,12,-.25,0,7);g.fill();
- if(window.NIGHT){for(let row=0;row<7;row++){const yy=-40+row*13;for(let col=0;col<12;col++){const xx=-46+col*13+(row%2?6.5:0);if(xx>120)continue;const sh=Math.max(0,Math.sin(t*1.6-col*.5+row*.7));
+ if(true){for(let row=0;row<7;row++){const yy=-40+row*13;for(let col=0;col<12;col++){const xx=-46+col*13+(row%2?6.5:0);if(xx>120)continue;const sh=Math.max(0,Math.sin(t*1.6-col*.5+row*.7));
    g.strokeStyle=`rgba(255,228,170,${.16+sh*.32})`;g.lineWidth=1.1;g.beginPath();g.arc(xx,yy,7,.15*Math.PI,.85*Math.PI);g.stroke();
    if(sh>.82){g.fillStyle=`rgba(255,250,220,${(sh-.82)*2.6})`;g.beginPath();g.ellipse(xx-1,yy+4,2.4,1.1,0,0,7);g.fill()}}}}
  

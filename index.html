@@ -342,7 +342,7 @@ html.night .bcd .nd rect,html.night .bcd .hub circle,html.night .okr .nb,html.ni
 html.night .bcd .nd text,html.night .bcd .lb,html.night .okr .t,html.night .okr .lb{fill:#d6e8dc!important}
 html.night .bcd .ln,html.night .okr .lns,html.night .okr .lnd,html.night .bill .tick{stroke:#8fbfaa!important}
 html.night .bcd .pulse,html.night .okrd .pulse{fill:#e8f27a!important;filter:drop-shadow(0 0 8px rgba(232,242,122,.9))!important}
-html.night .bcd .shine,html.night .okr .shine{display:none!important}
+html.night .bcd .shine,html.night .okr .shine{opacity:.25}
 html.night .flow .tags span,html.night .flow .before .sc,html.night .flow .sc,html.night .flow .mods span,html.night .flow .sys{background:rgba(8,30,27,.75)!important;color:#d6e6dc!important;border-color:rgba(190,225,200,.25)!important}
 html.night .flow .sys b{color:#d9ec7a!important}
 html.night .quotes figure{border-left-color:#d9ec7a!important}
@@ -806,7 +806,7 @@ function loop(now){
   for(const d of dots)d.classList.toggle("lit",p.y>=+d.dataset.y-4);KGLOW=dots.length?dots.filter(d=>d.classList.contains("lit")).length/dots.length:0;
   for(const f of fxEls){const on=p.y>=f.y-f.lead||cur>L-12||(f.el.id==="reveal"&&f.el.getBoundingClientRect().top<innerHeight*.85);if(on!==f.on){f.on=on;f.el.classList.toggle("on",on);if(on&&f.el.classList.contains("dec"))decode(f.el)}}
   if(!reduce&&cur>L-90&&t-lastRip>1.6){lastRip=t;const fl=W<600?104:168;ripples.push({x:p.x,y:p.y,r:fl*.12,a:.42,fish:1,big:1,dp:(window.__deepY&&p.y>window.__deepY)?1:0})}
-  else if(!reduce&&(t-lastRip>(spd>1?.16:.9))){lastRip=t+(window.NIGHT?(spd>1?.05:.3):0);const fl=W<600?104:168,mv=spd>1;
+  else if(!reduce&&(t-lastRip>(spd>1?.16:.9))){lastRip=t;const fl=W<600?104:168,mv=spd>1;
    ripples.push({x:p.x,y:p.y,r:fl*.16,a:mv?.34:.16,fish:1});
    if(mv&&hist.length>40){const q=hist[Math.max(0,hist.length-1-Math.round(fl*.55/1.2))];ripples.push({x:q.x,y:q.y,r:fl*.1,a:.24,fish:1})}}
   if(!reduce&&t-lastAmb>1.7){lastAmb=t;ripples.push({x:40+Math.random()*(W-80),y:-off+60+Math.random()*(vh-120),r:3,a:.2,amb:1})}
